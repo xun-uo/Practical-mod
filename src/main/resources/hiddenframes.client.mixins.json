@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"package": "com.example.hiddenframes.mixin.client",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"EntityHitboxDebugRendererMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

@@ -1,0 +1,32 @@
+{
+	"schemaVersion": 1,
+	"id": "hiddenframes",
+	"version": "${version}",
+	"name": "隐藏展示框",
+	"description": "准星对准有物品的展示框，按住左 Shift + 右键即可隐藏或显示框体，框内物品保持可见。",
+	"authors": [
+		"DeepSeek"
+	],
+	"license": "MIT",
+	"icon": "assets/hiddenframes/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"client": [
+			"com.example.hiddenframes.client.HiddenFramesClient"
+		]
+	},
+	"mixins": [
+		"hiddenframes.mixins.json",
+		{
+			"config": "hiddenframes.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-key-mapping-api-v1": "*",
+		"fabric-lifecycle-events-v1": "*"
+	}
+}

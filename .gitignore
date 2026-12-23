@@ -1,0 +1,13 @@
+# Gradle / Loom
+.gradle/
+build/
+out/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# 本地测试环境 / 日志
+run/
+*.log

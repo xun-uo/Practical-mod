@@ -1,0 +1,6 @@
+{
+  "key.category.hiddenframes.main": "隐藏展示框",
+  "key.hiddenframes.toggle_entity_cursor": "切换 F3 实体光标隐藏",
+  "message.hiddenframes.cursor_hidden": "隐藏展示框：F3 实体光标已隐藏",
+  "message.hiddenframes.cursor_shown": "隐藏展示框：F3 实体光标已显示"
+}

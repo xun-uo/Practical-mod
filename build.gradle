@@ -1,0 +1,48 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+// jar 文件名 / mod 版本都带上适配的 MC 版本：hiddenframes-1.1.2+26.3.jar
+version = "${project.version}+${project.minecraft_version}"
+group = project.group
+base {
+	// jar 文件名前面带中文名，风格同整合包里的模组： 【隐藏展示框】 hiddenframes-1.1.2+26.3.jar
+	archivesName = "【隐藏展示框】 hiddenframes"
+}
+
+repositories {
+	// Loom 会自动加入 Minecraft / Fabric 所需的 Maven 仓库；
+	// 这里先把 Maven Central 的依赖引到国内镜像，避免下载卡住
+	maven {
+		name = 'Aliyun'
+		url = 'https://maven.aliyun.com/repository/public'
+	}
+	mavenCentral()
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-key-mapping-api-v1:${project.fabric_keymapping_version}"
+	implementation "net.fabricmc.fabric-api:fabric-lifecycle-events-v1:${project.fabric_lifecycle_version}"
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+}
+
+java {
+	withSourcesJar()
+
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}

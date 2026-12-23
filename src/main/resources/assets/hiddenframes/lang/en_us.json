@@ -1,0 +1,6 @@
+{
+  "key.category.hiddenframes.main": "Hidden Frames",
+  "key.hiddenframes.toggle_entity_cursor": "Toggle F3 entity cursor hiding",
+  "message.hiddenframes.cursor_hidden": "Hidden Frames: F3 entity cursor hidden",
+  "message.hiddenframes.cursor_shown": "Hidden Frames: F3 entity cursor shown"
+}
